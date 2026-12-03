@@ -2,39 +2,16 @@
 // Master Template for Blood Clot Treatment Location Pages
 // Usage: Define $state and $area before including this file
 
-$page_title = "Best Blood Clot (Brain Stroke) Treatment in " . $area . " – Neuro Specialist Dr. Arun Saroha";
-$page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $area . " by Dr. Arun Saroha. World-class neurosurgical care for stroke prevention and clot removal in " . $area . ".";
+$pageTitle = "Best Blood Clot (Brain Stroke) Treatment in " . $area . " – Neuro Specialist Dr. Arun Saroha";
+$pageDesc = "Expert blood clot (cerebral thrombosis) treatment in " . $area . " by Dr. Arun Saroha. World-class neurosurgical care for stroke prevention and clot removal in " . $area . ".";
+
+if (!isset($area)) { $area = "Delhi"; }
+if (!isset($state)) { $state = "Delhi"; }
+$pageKeywords = "Blood Clot Treatment in $area, Blood Clot Treatment specialist $area, Dr. Arun Saroha $area, neurosurgeon $state";
+
+include_once __DIR__ . '/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title; ?></title>
-    <meta name="description" content="<?php echo $page_description; ?>">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Modern Styling -->
-        <!-- Favicon -->
-    <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-icon" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/style.css">
-
-    <!-- Canonical Tag -->
-    <link rel="canonical" href="https://www.drarunsaroha.com/blood-clot/<?php echo strtolower(str_replace(' ', '-', $state)); ?>/<?php echo ($area != $state) ? strtolower(str_replace(' ', '-', $area)) . '/' : ''; ?>">
-</head>
-<body>
-
-  <!-- Header -->
-  <?php include __DIR__ . '/header.php'; ?>
 
   <!-- Hero Section -->
   <section class="hero" style="background: linear-gradient(90deg, #134085 45%, rgba(19, 64, 133, 0) 100%), url('/assets/images/spine_hero.png') no-repeat right center / contain, radial-gradient(circle at top right, #2a64c5 0%, #0f3d81 80%);">
@@ -47,9 +24,12 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
           <a href="#contact" class="btn btn-primary btn-large">Book Consultation</a>
           <a href="#clinical-overview" class="btn btn-white btn-large">Learn More</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- Detailed Clinical Content -->
   <section id="clinical-overview" class="clinical-content" style="padding: 80px 0; background: var(--white);">
@@ -87,7 +67,7 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
 
       <div class="detailed-section" style="background: var(--bg-light); padding: 50px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05);">
         <h3 style="font-size: 2rem; margin-bottom: 25px; color: var(--primary);">Advanced Diagnostics in <?php echo $area; ?></h3>
-        <p style="margin-bottom: 20px;">Time is critical when dealing with blood clots. Dr. Saroha's team in <?php echo $area; ?> utilizes rapid diagnostic protocols:</p>
+        <p style="margin-bottom: 20px;">Time is critical when dealing with blood clots. For patients from <?php echo $area; ?>, Dr. Saroha's team coordinates rapid diagnostic evaluation (via online scan review or at Max Hospital, Gurgaon and Dwarka):</p>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
           <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm);">
             <h4 style="color: var(--secondary); margin-bottom: 10px;">CT Angiography</h4>
@@ -207,6 +187,7 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
         <h2>Frequently Asked Questions about Blood Clot Treatment in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 15px;">What is the "golden hour" for stroke treatment?</h3>
           <p>The first 3-4.5 hours after symptom onset are critical. Within this window, clot-busting medication (tPA) is most effective. Mechanical thrombectomy can be performed up to 24 hours in selected patients.</p>
@@ -240,8 +221,9 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
     <div class="container">
       <div class="section-title text-center">
         <span class="badge">Get In Touch</span>
-        <h2>Emergency Consultation in <?php echo $area; ?></h2>
+        <h2>Emergency Consultation for <?php echo $area; ?></h2>
         <p>For stroke emergencies, call +91 98187 78811 immediately. For consultations, fill the form below.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -289,6 +271,7 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
                 </select>
               </div>
             </div>
+            <?php include __DIR__ . '/location-booking-fields.php'; ?>
             <div class="form-group">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Describe your symptoms or condition"></textarea>
@@ -302,6 +285,3 @@ $page_description = "Expert blood clot (cerebral thrombosis) treatment in " . $a
 
   <!-- Footer -->
   <?php include __DIR__ . '/footer.php'; ?>
-
-</body>
-</html>

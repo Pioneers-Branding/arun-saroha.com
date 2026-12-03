@@ -22,9 +22,10 @@
         <p class="hero-tagline fade-in-up">Precision Brain & Spine Surgery for <?php echo $area; ?> Residents</p>
         <p class="hero-subtext fade-in-up delay-1">Searching for the <strong>best neurosurgeon in <?php echo $area; ?></strong>? Experience world-class medical and surgical care for all brain and spine conditions, led by Dr. Arun Saroha with 25+ years of clinical excellence.</p>
         <div class="hero-buttons fade-in-up delay-2">
-          <a href="#contact" class="btn btn-primary btn-large">Book in <?php echo $area; ?></a>
+          <a href="#contact" class="btn btn-primary btn-large">Book Online / Hospital Visit</a>
           <a href="#services" class="btn btn-white btn-large">Our Specialties</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
@@ -52,6 +53,8 @@
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- About Section -->
   <section id="about" class="about-section">
@@ -371,13 +374,14 @@
         <h2>FAQs for Patients in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item">
           <h3>Who is the best neurosurgeon in <?php echo $area; ?>?</h3>
-          <p>Dr. Arun Saroha is widely regarded as the best neurosurgeon servicing patients in <?php echo $area; ?>, with over 25 years of experience and 8,000+ successful surgeries at Max Hospital in Delhi and Gurugram.</p>
+          <p>Dr. Arun Saroha is widely regarded as the best neurosurgeon servicing patients in <?php echo $area; ?>, with over 25 years of experience and 8,000+ successful surgeries at Max Hospital in Gurgaon (Gurugram) and Dwarka (New Delhi).</p>
         </div>
         <div class="faq-item">
           <h3>How do I book an appointment from <?php echo $area; ?>?</h3>
-          <p>Local patients in <?php echo $area; ?> can book an appointment by calling +91 98187 78811 or using the online form for a priority consultation at Max Hospital.</p>
+          <p>Patients in <?php echo $area; ?> can book an <strong>online appointment (video / tele-consultation)</strong> by calling +91 98187 78811 or submitting the online form on this page. Otherwise, you can visit Dr. Arun Saroha in person at <strong>Max Hospital, Gurgaon (Gurugram)</strong> or <strong>Max Hospital, Dwarka (New Delhi)</strong>.</p>
         </div>
         <div class="faq-item">
           <h3>What conditions are treated for residents of <?php echo $area; ?>?</h3>
@@ -385,7 +389,7 @@
         </div>
         <div class="faq-item">
           <h3>Does Dr. Saroha offer tele-consultation for <?php echo $area; ?> residents?</h3>
-          <p>Yes. Patients from <?php echo $area; ?> can opt for a video consultation before visiting in person. Share your MRI/CT scans via WhatsApp and receive a preliminary evaluation and treatment plan.</p>
+          <p>Yes. Online appointments (video / tele-consultation) are available for patients from <?php echo $area; ?>. Share your MRI/CT scans via WhatsApp (+91 98187 78811) to receive an expert evaluation and treatment plan, or visit Max Hospital Gurgaon or Dwarka in person.</p>
         </div>
         <div class="faq-item">
           <h3>What is the recovery time after spine surgery?</h3>
@@ -393,7 +397,7 @@
         </div>
         <div class="faq-item">
           <h3>Are the hospitals JCI-accredited?</h3>
-          <p>Yes. Both Max Hospital Gurugram and Max Super Speciality Hospital Saket meet the highest international healthcare standards, ensuring safety and quality for all patients from <?php echo $area; ?>.</p>
+          <p>Yes. Both Max Hospital, Gurgaon (Gurugram) and Max Hospital, Dwarka (New Delhi) meet the highest international healthcare standards, ensuring safety and quality for all patients from <?php echo $area; ?>.</p>
         </div>
         <div class="faq-item">
           <h3>Can I get a second opinion from <?php echo $area; ?>?</h3>
@@ -412,8 +416,9 @@
     <div class="container">
       <div class="section-title text-center">
         <span class="badge">Get Expert Care</span>
-        <h2>Consult the Best Neurosurgeon in <?php echo $area; ?></h2>
-        <p>Book your priority session today for a healthier life.</p>
+        <h2>Consult the Best Neurosurgeon for <?php echo $area; ?></h2>
+        <p>Book your online consultation or schedule an in-person hospital visit today.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -443,11 +448,12 @@
                 <label for="phone">Phone Number</label>
                 <input type="tel" id="phone" name="phone" required placeholder="Enter your mobile number">
              </div>
+             <?php include __DIR__ . '/location-booking-fields.php'; ?>
              <div class="form-group">
                 <label for="message">How can Dr. Saroha help you?</label>
                 <textarea id="message" name="message" rows="4" placeholder="Briefly describe your condition (e.g. Back pain, Brain tumor, etc.)"></textarea>
              </div>
-             <button type="submit" class="btn btn-primary btn-large">Request Consultation in <?php echo $area; ?></button>
+             <button type="submit" class="btn btn-primary btn-large">Request Consultation</button>
           </form>
         </div>
       </div>

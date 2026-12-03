@@ -20,8 +20,14 @@ $siteName = "Dr. Arun Saroha";
 $phone = "+91 98187 78811";
 $email = "query@drarunsaroha.com";
 
-// SEO Canonical Calculation
-$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http";
-$host = $_SERVER['HTTP_HOST'];
-$currentPath = $protocol . "://" . $host . $_SERVER['REQUEST_URI'];
+// SEO Canonical Calculation (normalize apex HTTPS domain and strip query/.php)
+$canonicalBase = "https://drarunsaroha.com";
+$requestUri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
+$cleanPath = strtok($requestUri, '?');
+$cleanPath = preg_replace('#/index\.php$#i', '/', $cleanPath);
+$cleanPath = preg_replace('#\.php$#i', '', $cleanPath);
+if ($cleanPath === '') {
+    $cleanPath = '/';
+}
+$currentPath = $canonicalBase . $cleanPath;
 ?>

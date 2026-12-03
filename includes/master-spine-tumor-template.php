@@ -2,39 +2,16 @@
 // Master Template for Endoscopic Spine Tumor Location Pages
 // Usage: Define $state and $area before including this file
 
-$page_title = "Best Endoscopic Spine Tumor Surgery in " . $area . " – Minimally Invasive | Dr. Arun Saroha";
-$page_description = "Advanced minimally invasive and endoscopic spine tumor removal in " . $area . " by Dr. Arun Saroha. Expert care for spinal cord tumors and intradural lesions in " . $area . ".";
+$pageTitle = "Best Endoscopic Spine Tumor Surgery in " . $area . " – Minimally Invasive | Dr. Arun Saroha";
+$pageDesc = "Advanced minimally invasive and endoscopic spine tumor removal in " . $area . " by Dr. Arun Saroha. Expert care for spinal cord tumors and intradural lesions in " . $area . ".";
+
+if (!isset($area)) { $area = "Delhi"; }
+if (!isset($state)) { $state = "Delhi"; }
+$pageKeywords = "Endoscopic Spine Tumor in $area, Endoscopic Spine Tumor specialist $area, Dr. Arun Saroha $area, neurosurgeon $state";
+
+include_once __DIR__ . '/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title; ?></title>
-    <meta name="description" content="<?php echo $page_description; ?>">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Modern Styling -->
-        <!-- Favicon -->
-    <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-icon" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    
-    <!-- Canonical Tag -->
-    <link rel="canonical" href="https://www.drarunsaroha.com/endoscopic-spine-tumor/<?php echo strtolower(str_replace(' ', '-', $state)); ?>/<?php echo ($area != $state) ? strtolower(str_replace(' ', '-', $area)) . '/' : ''; ?>">
-</head>
-<body>
-
-  <!-- Header -->
-  <?php include __DIR__ . '/header.php'; ?>
 
   <!-- Hero Section (homepage style) -->
   <section class="hero" style="background: linear-gradient(90deg, #134085 45%, rgba(19, 64, 133, 0) 100%), url('/assets/images/spine_tumor_hero.png') no-repeat right center / contain, radial-gradient(circle at top right, #2a64c5 0%, #0f3d81 80%);">
@@ -47,9 +24,12 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
           <a href="#contact" class="btn btn-primary btn-large">Book Consultation</a>
           <a href="#clinical-overview" class="btn btn-white btn-large">Clinical Overview</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- Detailed Clinical Content (800+ Words for SEO & E-E-A-T) -->
   <section id="clinical-overview" class="clinical-content" style="padding: 80px 0; background: var(--white);">
@@ -187,6 +167,7 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
         <h2>Frequently Asked Questions about Spine Tumors in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 15px;">Are all spinal tumors cancerous?</h3>
           <p>No. Many spinal tumors (like Schwannomas and Meningiomas) are benign (non-cancerous) but can still cause serious neurological issues by compressing the spinal cord in <?php echo $area; ?> patients.</p>
@@ -217,7 +198,7 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
         </div>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 15px;">Do I need to travel far for the biopsy?</h3>
-          <p>No. We perform precision biopsies on-site in an outpatient setting, providing your results quickly so we can begin the right treatment plan in <?php echo $area; ?> immediately.</p>
+          <p>No. Initial scan evaluations can be done via online consultation from <?php echo $area; ?>, and precision biopsies are performed at Max Hospital (Gurgaon or Dwarka) so your treatment plan begins without delay.</p>
         </div>
       </div>
     </div>
@@ -228,8 +209,9 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
     <div class="container">
       <div class="section-title text-center">
         <span class="badge">Get In Touch</span>
-        <h2>Book a Consultation in <?php echo $area; ?></h2>
+        <h2>Book a Consultation for <?php echo $area; ?></h2>
         <p>Expert oncological neurosurgery for complex spine tumors. Fill out the form below and our team will get back to you within 24 hours.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -276,6 +258,7 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
                 </select>
               </div>
             </div>
+            <?php include __DIR__ . '/location-booking-fields.php'; ?>
             <div class="form-group">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Briefly describe your symptoms or recent scans in <?php echo $area; ?>"></textarea>
@@ -289,6 +272,3 @@ $page_description = "Advanced minimally invasive and endoscopic spine tumor remo
 
   <!-- Footer -->
   <?php include __DIR__ . '/footer.php'; ?>
-
-</body>
-</html>

@@ -20,7 +20,7 @@
             <p class="lead" style="font-size: 1.25rem; margin-bottom: 2rem;">A brain tumour diagnosis is life-altering. However, knowledge is power. Based on my 25+ years of neurosurgical experience, here are five essential things every patient and caregiver should know.</p>
 
             <h2 class="mt-4">1. Primary vs. Secondary Tumours</h2>
-            <p>Not all brain tumours are the same. **Primary tumours** start in the brain itself. **Secondary (metastatic) tumours** spread to the brain from other organs like the lungs or breast. Understanding this distinction is the first step in determining the right treatment protocol.</p>
+            <p>Not all brain tumours are the same. <strong>Primary tumours</strong> start in the brain itself. <strong>Secondary (metastatic) tumours</strong> spread to the brain from other organs like the lungs or breast. Understanding this distinction is the first step in determining the right treatment protocol.</p>
 
             <h2 class="mt-4">2. Symptoms can be subtle at first</h2>
             <p>You don't always experience a "crash." Often, symptoms are progressive—a slightly worse morning headache, subtle vision shifts, or minor personality changes. Paying attention to these early warnings can lead to much better outcomes.</p>
@@ -32,7 +32,7 @@
             <p>This is the most important takeaway. Many brain tumours are benign and can be completely removed surgically. Even malignant tumours today are managed with much higher success rates thanks to robotic-assisted navigation and modern radiotherapy.</p>
 
             <h2 class="mt-4">5. Precision matters</h2>
-            <p>Neurosurgery is a game of millimeters. Utilizing technologies like **Neuronavigation** (brain GPS) and intraoperative monitoring ensures that we remove the maximum amount of tumor while preserving normal brain function and quality of life.</p>
+            <p>Neurosurgery is a game of millimeters. Utilizing technologies like <strong>Neuronavigation</strong> (brain GPS) and intraoperative monitoring ensures that we remove the maximum amount of tumor while preserving normal brain function and quality of life.</p>
 
             <div class="cta-mini mt-5 p-5 bg-dark text-white rounded-20 text-center">
                 <h4>Seeking a second opinion or surgery?</h4>

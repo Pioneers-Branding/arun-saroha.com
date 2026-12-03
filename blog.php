@@ -1,68 +1,108 @@
 <?php 
-  $pageTitle = "Neurosurgery Blog & Patient Insights | Dr. Arun Saroha – Brain & Spine Health Tips";
-  $pageDesc = "Stay updated with the latest in neuroscience, spine health tips, and advanced brain surgery insights from Dr. Arun Saroha.";
+  $pageTitle = "Patient Q&A & Neurosurgery Blog | Dr. Arun Saroha – Brain & Spine Insights";
+  $pageDesc = "Read 30+ real questions patients ask Dr. Arun Saroha about brain tumors, slip disc, sciatica, cervical spine, MVD, recovery, online appointments, and Max Hospital visits.";
   include_once 'includes/header.php'; 
+  include_once 'includes/blog-posts-data.php';
+
+  $allBlogPosts = getAllBlogPosts();
+  $categories = ['All Questions', 'Brain & Tumor', 'Spine & Back Pain', 'Neck & Cervical', 'Nerve & Headache', 'Consultation & Care'];
 ?>
 
   <!-- Blog Hero -->
   <section class="hero secondary-hero">
     <div class="container text-center">
-      <h1 class="fade-in-up">Medical <span class="text-gradient">Blog & Insights</span></h1>
-      <p class="hero-tagline fade-in-up">Empowering You with Knowledge for Brain & Spine Health</p>
+      <h1 class="fade-in-up">Patient Q&amp;A &amp; <span class="text-gradient">Medical Blog</span></h1>
+      <p class="hero-tagline fade-in-up">Questions Patients Ask Dr. Arun Saroha — Answered Clearly</p>
     </div>
   </section>
 
   <!-- Blog List -->
   <section class="blog-section py-8">
     <div class="container">
-      <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem;">
-        
-        <!-- Post 1 -->
-        <article class="blog-card glass-card overflow-hidden">
-          <div style="height: 240px; background: #0f3d81; display:flex; align-items:center; justify-content:center; color:white;">
-             <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20"/><path d="M7 6h10"/><path d="M7 12h10"/><path d="M7 18h10"/></svg>
-          </div>
-          <div class="p-4">
-            <span class="badge mb-2">Brain Health</span>
-            <h3 class="mb-2">3 Common Myths About Brain Tumours Debunked</h3>
-            <p class="text-muted">Filtering fact from fiction: Dr. Saroha addresses prevalent misconceptions about brain tumor diagnosis and survival...</p>
-            <a href="blog/3-common-myths-about-brain-tumours-debunked.php" class="btn btn-secondary btn-sm mt-3">Read Full Story</a>
-          </div>
-        </article>
-
-        <!-- Post 2 -->
-        <article class="blog-card glass-card overflow-hidden">
-          <div style="height: 240px; background: #e6b325; display:flex; align-items:center; justify-content:center; color:white;">
-             <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-          </div>
-          <div class="p-4">
-            <span class="badge mb-2">Patient Guide</span>
-            <h3 class="mb-2">Five Critical Things You Should Know About Brain Tumours</h3>
-            <p class="text-muted">From warning signs to modern treatment options, here are the essential insights for patients and families...</p>
-            <a href="blog/five-things-you-should-know-about-brain-tumours.php" class="btn btn-secondary btn-sm mt-3">Read Full Story</a>
-          </div>
-        </article>
-
-        <!-- Post 3 -->
-        <article class="blog-card glass-card overflow-hidden">
-          <div style="height: 240px; background: #0f3d81; display:flex; align-items:center; justify-content:center; color:white;">
-             <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
-          </div>
-          <div class="p-4">
-            <span class="badge mb-2">Spine Surgery</span>
-            <h3 class="mb-2">How to Know if You Really Need Spine Surgery?</h3>
-            <p class="text-muted">When is conservative therapy enough, and when is surgical intervention the best path? Dr. Saroha explains the evaluation process...</p>
-            <a href="blog/how-to-know-if-you-need-spine-surgery.php" class="btn btn-secondary btn-sm mt-3">Read Full Story</a>
-          </div>
-        </article>
-
+      <div class="section-title text-center">
+        <span class="badge">Ask Dr. Arun Saroha</span>
+        <h2>Browse <?php echo count($allBlogPosts); ?> Patient Guides &amp; Answers</h2>
+        <p>Need personalized advice for your MRI or symptoms? Book an <strong>online appointment</strong> (+91 98187 78811) or visit <strong>Max Hospital, Gurgaon</strong> or <strong>Max Hospital, Dwarka</strong>.</p>
+        <div class="guides-hub-actions mt-4">
+          <a href="second-opinion.php" class="btn btn-primary btn-sm">Second Opinion &amp; MRI Review Desk &rarr;</a>
+          <a href="hindi-patient-guides.php" class="btn btn-outline btn-sm">हिंदी में सवाल-जवाब (Hindi Patient Guide)</a>
+        </div>
       </div>
-      
-      <div class="text-center mt-6">
-        <p class="text-muted italic">Stay tuned for more insightful articles and patient success stories.</p>
+
+      <div class="blog-search-wrap mt-4">
+        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Search a topic or patient question (e.g. slip disc, tumor, online, Gurgaon)..." aria-label="Search blog articles">
+      </div>
+
+      <div class="blog-filter-bar" role="tablist" aria-label="Blog category filter">
+        <?php foreach ($categories as $idx => $cat): ?>
+          <button type="button" class="blog-filter-btn<?php echo $idx === 0 ? ' active' : ''; ?>" data-category="<?php echo htmlspecialchars($cat, ENT_QUOTES, 'UTF-8'); ?>">
+            <?php echo htmlspecialchars($cat, ENT_QUOTES, 'UTF-8'); ?>
+          </button>
+        <?php endforeach; ?>
+      </div>
+
+      <p id="blogResultsCount" class="text-center text-muted mb-5">Showing all <?php echo count($allBlogPosts); ?> articles</p>
+
+      <div class="blog-grid" id="blogPostsGrid">
+        <?php foreach ($allBlogPosts as $post): ?>
+          <article class="blog-card" data-category="<?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?>" data-search="<?php echo htmlspecialchars(strtolower($post['title'] . ' ' . $post['category'] . ' ' . $post['excerpt']), ENT_QUOTES, 'UTF-8'); ?>">
+            <div class="blog-card-media">
+              <img src="<?php echo htmlspecialchars($post['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="badge" style="margin-bottom: 0;"><?php echo htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8'); ?></span>
+                <span><?php echo htmlspecialchars($post['readTime'], ENT_QUOTES, 'UTF-8'); ?></span>
+              </div>
+              <h3><?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+              <p><?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
+              <a href="blog/<?php echo htmlspecialchars($post['slug'], ENT_QUOTES, 'UTF-8'); ?>.php" class="btn btn-secondary btn-sm">Read Full Answer</a>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var filterBtns = document.querySelectorAll('.blog-filter-btn');
+    var searchInput = document.getElementById('blogSearchInput');
+    var cards = document.querySelectorAll('#blogPostsGrid .blog-card');
+    var countEl = document.getElementById('blogResultsCount');
+    var activeCategory = 'All Questions';
+
+    function applyBlogFilter() {
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var visible = 0;
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var text = card.getAttribute('data-search') || '';
+        var catMatch = (activeCategory === 'All Questions' || cat === activeCategory);
+        var textMatch = (!query || text.indexOf(query) !== -1);
+        var show = catMatch && textMatch;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) {
+        countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' articles';
+      }
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-category');
+        applyBlogFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyBlogFilter);
+    }
+  });
+  </script>
 
   <!-- FAQ Section -->
   <section class="faq-section py-8">
@@ -102,7 +142,7 @@
         </div>
         <div class="faq-item">
           <h3>Does Dr. Saroha offer online consultations for blog readers?</h3>
-          <p>Yes. If a blog article raises concerns about your health, you can request a tele-consultation directly via our contact form or by calling +91 98187 78811.</p>
+          <p>Yes. If a blog article raises concerns about your health, you can book an <strong>online appointment (video / tele-consultation)</strong> via our contact form or by calling +91 98187 78811, or visit Max Hospital, Gurgaon or Max Hospital, Dwarka in person.</p>
         </div>
       </div>
     </div>

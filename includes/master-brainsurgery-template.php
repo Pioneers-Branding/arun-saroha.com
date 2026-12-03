@@ -20,9 +20,12 @@ include __DIR__ . '/header.php';
           <a href="#contact" class="btn btn-primary btn-large">Request Appointment</a>
           <a href="#clinical-overview" class="btn btn-white btn-large">Surgical Portfolio</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- Clinical Content -->
   <section id="clinical-overview" class="clinical-content" style="padding: 80px 0; background: var(--white);">
@@ -98,7 +101,8 @@ include __DIR__ . '/header.php';
       <div class="section-title text-center">
         <span class="badge">Expert Consultation</span>
         <h2>Consult the Best Brain Surgeon in India</h2>
-        <p>Book your clinical evaluation for any brain surgery needs in <?php echo $area; ?>.</p>
+        <p>Book your clinical evaluation for any brain surgery needs for <?php echo $area; ?> patients.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -130,6 +134,7 @@ include __DIR__ . '/header.php';
                 <input type="tel" id="phone" name="phone" placeholder="Contact number" required>
               </div>
             </div>
+            <?php include __DIR__ . '/location-booking-fields.php'; ?>
             <div class="form-group">
               <label for="message">Clinical History</label>
               <textarea id="message" name="message" rows="4" placeholder="Describe symptoms or upload MRI results for our team to review for <?php echo $area; ?> patients."></textarea>
@@ -149,6 +154,7 @@ include __DIR__ . '/header.php';
         <h2>Frequently Asked Questions about Brain Surgery in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 12px;">What types of brain surgery does Dr. Saroha perform?</h3>
           <p style="font-size: 0.95rem;">Dr. Saroha performs brain tumor resection, aneurysm clipping, AVM removal, VP shunt placement, endoscopic procedures, trauma decompression, and microvascular decompression for trigeminal neuralgia.</p>
@@ -179,7 +185,7 @@ include __DIR__ . '/header.php';
         </div>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 12px;">Can I send my MRI scans for a brain surgery consultation?</h3>
-          <p style="font-size: 0.95rem;">Yes. Share your MRI/CT/DSA scans via WhatsApp (+91 98187 78811) or email. Dr. Saroha reviews all reports and provides a detailed treatment plan before you travel to <?php echo $area; ?>.</p>
+          <p style="font-size: 0.95rem;">Yes. Share your MRI/CT/DSA scans via WhatsApp (+91 98187 78811) or email. Dr. Saroha reviews all reports and provides a detailed treatment plan via online consultation before you visit Max Hospital, Gurgaon or Max Hospital, Dwarka.</p>
         </div>
       </div>
     </div>

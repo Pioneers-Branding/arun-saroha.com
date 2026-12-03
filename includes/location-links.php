@@ -1,39 +1,10 @@
 <?php
-// Define the treatment mapping
-$treatmentMap = [
-    "atlanto-axial-dislocations" => "AAD Surgery",
-    "back-pain-treatment" => "Back Pain Treatment",
-    "blood-clot" => "Blood Clot Surgery",
-    "brachial-plexus" => "Brachial Plexus Surgery",
-    "brain-aneurysm" => "Brain Aneurysm Surgery",
-    "brain-surgery" => "Brain Surgery",
-    "brain-tumor" => "Brain Tumor Surgery",
-    "cervical-spine-surgery" => "Cervical Spine Surgery",
-    "cervical-spondylosis" => "Cervical Spondylosis Treatment",
-    "degenerative-disc" => "Degenerative Disc Treatment",
-    "disc-replacement" => "Disc Replacement Surgery",
-    "endoscopic-spine-tumor" => "Endoscopic Spine Tumor Surgery",
-    "headache" => "Headache & Migraine Treatment",
-    "herniated-disc" => "Herniated Disc Treatment",
-    "hydrocephalus" => "Hydrocephalus Treatment",
-    "microvascular-decompression" => "MVD Surgery",
-    "nerve-graft" => "Nerve Graft Surgery",
-    "neurosurgeon" => "Neurosurgeon",
-    "scoliosis" => "Scoliosis Surgery",
-    "spinal-stenosis" => "Spinal Stenosis Treatment",
-    "spinal-tuberculosis" => "Spinal Tuberculosis Treatment"
-];
+include_once __DIR__ . '/treatment-map.php';
 
-// Detect current treatment from URL more robustly
-$currentUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$uriParts = explode('/', trim($currentUri, '/'));
-$activeSlug = "neurosurgeon"; // Default
-$activeName = "Neurosurgeon";
-
-if (isset($uriParts[0]) && array_key_exists($uriParts[0], $treatmentMap)) {
-    $activeSlug = $uriParts[0];
-    $activeName = $treatmentMap[$activeSlug];
-}
+$treatmentMap = getTreatmentMap();
+$activeTreatment = getActiveTreatmentFromRequest();
+$activeSlug = $activeTreatment['slug'];
+$activeName = $activeTreatment['name'];
 
 // Current State and Area detection
 $pageState = isset($state) ? $state : 'India';

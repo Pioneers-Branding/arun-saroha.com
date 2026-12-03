@@ -2,6 +2,7 @@
   $pageTitle = "Contact Dr. Arun Saroha – Book Appointment with India's Best Neurosurgeon | Max Hospital";
   $pageDesc = "Get in touch with Dr. Arun Saroha at Max Hospital Dwarka or Gurgaon. Book your appointment for brain tumor, spine surgery, or second opinions today.";
   include 'includes/header.php'; 
+  include_once 'includes/whatsapp-helper.php';
 ?>
 
   <!-- Contact Hero -->
@@ -18,15 +19,16 @@
       <div class="contact-grid-info" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px;">
         <div class="contact-method-card text-center p-5 bg-light rounded-20" style="border: 1px solid rgba(0,0,0,0.05);">
           <div class="icon mb-3" style="font-size: 2.5rem;">📞</div>
-          <h4>Phone</h4>
-          <p>Direct Appointment Line</p>
-          <a href="tel:+919818778811" class="text-primary h5" style="text-decoration: none; font-weight: 700;">+91 98187 78811</a>
+          <h4>Phone &amp; WhatsApp MRI</h4>
+          <p>Direct Appointment &amp; Scan Desk</p>
+          <a href="tel:+919818778811" class="text-primary h5" style="text-decoration: none; font-weight: 700; display:block; margin-bottom: 10px;">+91 98187 78811</a>
+          <a href="<?php echo htmlspecialchars(getWhatsAppConsultUrl('Appointment & MRI Report Review'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Send MRI on WhatsApp</a>
         </div>
         <div class="contact-method-card text-center p-5 bg-light rounded-20" style="border: 1px solid rgba(0,0,0,0.05);">
           <div class="icon mb-3" style="font-size: 2.5rem;">✉️</div>
           <h4>Email</h4>
-          <p>Medical Reports & Inquiries</p>
-          <a href="mailto:info@drarunsaroha.com" class="text-primary h5" style="text-decoration: none; font-weight: 700;">info@drarunsaroha.com</a>
+          <p>Medical Reports &amp; Inquiries</p>
+          <a href="mailto:query@drarunsaroha.com" class="text-primary h5" style="text-decoration: none; font-weight: 700;">query@drarunsaroha.com</a>
         </div>
         <div class="contact-method-card text-center p-5 bg-light rounded-20" style="border: 1px solid rgba(0,0,0,0.05);">
           <div class="icon mb-3" style="font-size: 2.5rem;">🏥</div>
@@ -36,7 +38,7 @@
         </div>
       </div>
 
-      <div class="contact-wrapper">
+      <div id="contact" class="contact-wrapper">
         <div class="contact-maps">
           <div class="map-card">
             <h4>
@@ -63,6 +65,11 @@
                 <label for="phone">Phone Number</label>
                 <input type="tel" id="phone" name="phone" required placeholder="Enter your mobile number">
              </div>
+             <?php
+               $leadSource = 'Contact Page Form';
+               $consultSelectId = 'contact_consultation_mode';
+               include 'includes/lead-form-fields.php';
+             ?>
              <div class="form-group">
                 <label for="message">How can Dr. Saroha help you?</label>
                 <textarea id="message" name="message" rows="4" placeholder="Briefly describe your condition (e.g. Back pain, Brain tumor, etc.)"></textarea>
@@ -73,6 +80,8 @@
       </div>
     </div>
   </section>
+
+  <?php include 'includes/hospital-visit-estimator.php'; ?>
 
   <!-- FAQ Section -->
   <section class="faq-section py-8">

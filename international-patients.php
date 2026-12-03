@@ -2,6 +2,7 @@
   $pageTitle = "International Patients – Affordable Neurosurgery in India | Dr. Arun Saroha, Max Hospital";
   $pageDesc = "Trusted by patients from 30+ countries. End-to-end support for international neurosurgery patients, including visa assistance, translators, and priority care.";
   include_once 'includes/header.php'; 
+  include_once 'includes/whatsapp-helper.php';
 ?>
 
   <!-- International Hero -->
@@ -57,6 +58,12 @@
                 <label>WhatsApp Number</label>
                 <input type="tel" name="phone" required placeholder="+ (Country Code)">
              </div>
+             <?php
+               $leadSource = 'International Patients Desk Form';
+               $consultSelectId = 'intl_consultation_mode';
+               $isInternationalForm = true;
+               include 'includes/lead-form-fields.php';
+             ?>
              <div class="form-group">
                 <label>Medical Concern</label>
                 <textarea name="message" rows="4" placeholder="Briefly describe your condition"></textarea>
@@ -64,6 +71,9 @@
              <button type="submit" class="btn btn-primary w-100">Request Evaluation</button>
           </form>
           <p class="mt-4 text-center"><strong>WhatsApp:</strong> +91 98187 78811</p>
+          <div class="text-center mt-2">
+            <a href="<?php echo htmlspecialchars(getWhatsAppConsultUrl('International Patient Free MRI Evaluation'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-100">Send MRI Reports on WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
@@ -105,8 +115,6 @@
       </div>
     </div>
   </section>
-
-<?php include_once 'includes/footer.php'; ?>
 
   <!-- FAQ Section -->
   <section class="faq-section py-8">
@@ -151,4 +159,6 @@
       </div>
     </div>
   </section>
+
+<?php include_once 'includes/footer.php'; ?>
 

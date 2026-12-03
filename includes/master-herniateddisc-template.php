@@ -20,9 +20,12 @@ include __DIR__ . '/header.php';
           <a href="#contact" class="btn btn-primary btn-large">Request Consultation</a>
           <a href="#clinical-overview" class="btn btn-white btn-large">Learn About Procedures</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- Clinical Content -->
   <section id="clinical-overview" class="clinical-content" style="padding: 80px 0; background: var(--white);">
@@ -145,6 +148,7 @@ include __DIR__ . '/header.php';
         <h2>FAQs about Herniated Discs in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 15px;">Can a herniated disc heal on its own?</h3>
           <p>Many mild cases can improve with rest, physical therapy, and medication. However, if the disc is severely compressing a nerve, surgery may be necessary for patients in <?php echo $area; ?> to prevent permanent nerve damage.</p>
@@ -162,8 +166,9 @@ include __DIR__ . '/header.php';
     <div class="container">
       <div class="section-title text-center">
         <span class="badge">Get Expert Care</span>
-        <h2>Book a Consultation in <?php echo $area; ?></h2>
+        <h2>Book a Consultation for <?php echo $area; ?></h2>
         <p>Expert diagnostic and surgical planning for herniated disc patients.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -204,6 +209,7 @@ include __DIR__ . '/header.php';
                 <option value="other">Other Spinal issues in <?php echo $area; ?></option>
               </select>
             </div>
+            <?php include __DIR__ . '/location-booking-fields.php'; ?>
             <div class="form-group">
               <textarea id="message" name="message" rows="4" placeholder="Describe your pain, numbness or MRI results in <?php echo $area; ?>"></textarea>
             </div>

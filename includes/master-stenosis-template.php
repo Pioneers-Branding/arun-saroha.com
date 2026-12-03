@@ -2,39 +2,16 @@
 // Master Template for Spinal Stenosis Treatment Location Pages
 // Usage: Define $state and $area before including this file
 
-$page_title = "Best Spinal Stenosis Treatment in " . $area . " – Laminectomy Specialist | Dr. Arun Saroha";
-$page_description = "Advanced Spinal Stenosis treatment and decompression surgery in " . $area . " by Dr. Arun Saroha. Expert relief for neurogenic claudication and leg pain in " . $area . ".";
+$pageTitle = "Best Spinal Stenosis Treatment in " . $area . " – Laminectomy Specialist | Dr. Arun Saroha";
+$pageDesc = "Advanced Spinal Stenosis treatment and decompression surgery in " . $area . " by Dr. Arun Saroha. Expert relief for neurogenic claudication and leg pain in " . $area . ".";
+
+if (!isset($area)) { $area = "Delhi"; }
+if (!isset($state)) { $state = "Delhi"; }
+$pageKeywords = "Spinal Stenosis Treatment in $area, Spinal Stenosis Treatment specialist $area, Dr. Arun Saroha $area, neurosurgeon $state";
+
+include_once __DIR__ . '/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title; ?></title>
-    <meta name="description" content="<?php echo $page_description; ?>">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Modern Styling -->
-        <!-- Favicon -->
-    <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-icon" />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    
-    <!-- Canonical Tag -->
-    <link rel="canonical" href="https://www.drarunsaroha.com/spinal-stenosis/<?php echo strtolower(str_replace(' ', '-', $state)); ?>/<?php echo ($area != $state) ? strtolower(str_replace(' ', '-', $area)) . '/' : ''; ?>">
-</head>
-<body>
-
-  <!-- Header -->
-  <?php include __DIR__ . '/header.php'; ?>
 
   <!-- Hero Section (homepage style) -->
   <section class="hero" style="background: linear-gradient(90deg, #134085 45%, rgba(19, 64, 133, 0) 100%), url('/assets/images/stenosis_hero.png') no-repeat right center / contain, radial-gradient(circle at top right, #2a64c5 0%, #0f3d81 80%);">
@@ -47,9 +24,12 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
           <a href="#contact" class="btn btn-primary btn-large">Book Consultation</a>
           <a href="#clinical-overview" class="btn btn-white btn-large">Clinical Overview</a>
         </div>
+        <?php include __DIR__ . '/location-hero-notice.php'; ?>
       </div>
     </div>
   </section>
+
+  <?php include __DIR__ . '/location-consultation-options.php'; ?>
 
   <!-- Detailed Clinical Content (800+ Words for SEO & E-E-A-T) -->
   <section id="clinical-overview" class="clinical-content" style="padding: 80px 0; background: var(--white);">
@@ -87,7 +67,7 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
 
       <div class="detailed-section" style="background: var(--bg-light); padding: 50px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05);">
         <h3 style="font-size: 2rem; margin-bottom: 25px; color: var(--primary);">Diagnostic Mapping in <?php echo $area; ?></h3>
-        <p style="margin-bottom: 20px;">Identifying the exact level and degree of stenosis is critical for a successful decompression. Our diagnostic suite for <?php echo $area; ?> residents includes:</p>
+        <p style="margin-bottom: 20px;">Identifying the exact level and degree of stenosis is critical for a successful decompression. Dr. Saroha reviews your scans via online consultation for <?php echo $area; ?> residents, with full diagnostic facilities available at Max Hospital (Gurgaon &amp; Dwarka):</p>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
           <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow-sm);">
             <h4 style="color: var(--secondary); margin-bottom: 10px;">Coronal MRI</h4>
@@ -187,6 +167,7 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
         <h2>Frequently Asked Questions about Stenosis in <?php echo $area; ?></h2>
       </div>
       <div class="faq-grid mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <?php include __DIR__ . '/location-faq-item.php'; ?>
         <div class="faq-item" style="background: var(--bg-light); padding: 30px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.03);">
           <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 15px;">Why does my pain go away when I sit or lean forward?</h3>
           <p>Leaning forward (flexion) physically opens the spinal canal and nerve tunnels, providing more room for the nerves and immediate relief for patients in <?php echo $area; ?>.</p>
@@ -228,8 +209,9 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
     <div class="container">
       <div class="section-title text-center">
         <span class="badge">Get In Touch</span>
-        <h2>Book a Consult for Stenosis in <?php echo $area; ?></h2>
+        <h2>Book a Consult for Stenosis — <?php echo $area; ?></h2>
         <p>Expert relief for spinal canal narrowing. Fill out the form below and our clinical team will get back to you within 24 hours.</p>
+        <?php include __DIR__ . '/location-contact-subtitle.php'; ?>
       </div>
       <div class="contact-wrapper">
         <div class="contact-maps">
@@ -276,6 +258,7 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
                 </select>
               </div>
             </div>
+            <?php include __DIR__ . '/location-booking-fields.php'; ?>
             <div class="form-group">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Briefly describe your symptoms or walking limits in <?php echo $area; ?>"></textarea>
@@ -289,6 +272,3 @@ $page_description = "Advanced Spinal Stenosis treatment and decompression surger
 
   <!-- Footer -->
   <?php include __DIR__ . '/footer.php'; ?>
-
-</body>
-</html>

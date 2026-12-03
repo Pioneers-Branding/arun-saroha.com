@@ -1,16 +1,23 @@
-<?php include_once __DIR__ . '/config.php'; ?>
+<?php
+include_once __DIR__ . '/config.php';
+$resolvedTitle = isset($pageTitle) ? $pageTitle : "Dr. Arun Saroha – Best Neurosurgeon & Spine Surgeon in India | Max Hospital Delhi & Gurugram";
+$resolvedKeywords = isset($pageKeywords) ? $pageKeywords : 'top spine surgeon in gurgaon, spine surgeon gurgaon, best neurosurgeon in max hospital, best spine surgeon in max hospital, Best Neurosurgeon in Delhi, Best Spine Surgeon in Delhi, Top Neurosurgeon in Delhi, neurosurgeon in max gurgaon, best neurosurgeon in gurgaon, Neurosurgeon in gurgaon, Best Neuro Surgeon in Gurugram India, best spine surgeon in delhi, spine surgery New delhi, Best Spine Surgeon in New Delhi India, Top Spine Surgeon In Delhi, best spine surgeon in gurgaon, Best Spine Surgeon in Gurugram, Best Spine Doctor in gurgaon India';
+$resolvedDesc = isset($pageDesc) ? $pageDesc : 'Looking for the best neurosurgeon in India? Consult Dr. Arun Saroha – 25+ years of experience, 8,000+ successful surgeries at Max Hospital Delhi & Gurugram. Book a consultation today.';
+$resolvedCanonical = isset($canonicalUrl) ? $canonicalUrl : $currentPath;
+$resolvedImage = isset($ogImage) ? $ogImage : 'https://drarunsaroha.com/assets/images/dr_portrait.png';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title><?php echo isset($pageTitle) ? $pageTitle : "Dr. Arun Saroha – Best Neurosurgeon & Spine Surgeon in India | Max Hospital Delhi & Gurugram"; ?></title>
-  <meta name="keywords" content="<?php echo isset($pageKeywords) ? $pageKeywords : 'top spine surgeon in gurgaon, spine surgeon gurgaon, best neurosurgeon in max hospital, best spine surgeon in max hospital, Best Neurosurgeon in Delhi, Best Spine Surgeon in Delhi, Top Neurosurgeon in Delhi, neurosurgeon in max gurgaon, best neurosurgeon in gurgaon, Neurosurgeon in gurgaon, Best Neuro Surgeon in Gurugram India, best spine surgeon in delhi, spine surgery New delhi, Best Spine Surgeon in New Delhi India, Top Spine Surgeon In Delhi, best spine surgeon in gurgaon, Best Spine Surgeon in Gurugram, Best Spine Doctor in gurgaon India'; ?>">
-  <meta name="description" content="<?php echo isset($pageDesc) ? $pageDesc : 'Looking for the best neurosurgeon in India? Consult Dr. Arun Saroha – 25+ years of experience, 6,000+ successful surgeries at Max Hospital Delhi & Gurugram. Book a consultation today.'; ?>" />
+  <title><?php echo htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8'); ?></title>
+  <meta name="keywords" content="<?php echo htmlspecialchars($resolvedKeywords, ENT_QUOTES, 'UTF-8'); ?>">
+  <meta name="description" content="<?php echo htmlspecialchars($resolvedDesc, ENT_QUOTES, 'UTF-8'); ?>" />
 
-  <link rel="canonical" href="<?php echo $currentPath; ?>" />
-  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="<?php echo htmlspecialchars($resolvedCanonical, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta name="robots" content="<?php echo isset($metaRobots) ? htmlspecialchars($metaRobots, ENT_QUOTES, 'UTF-8') : 'index, follow'; ?>" />
 
   <!-- Favicons -->
   <link rel="shortcut icon" href="<?php echo $root; ?>assets/images/favicon.png" type="image/x-icon" />
@@ -20,49 +27,92 @@
   <link rel="apple-touch-icon" href="<?php echo $root; ?>assets/images/apple-touch-icon.png">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="<?php echo isset($pageTitle) ? $pageTitle : 'Best Neurosurgeon in India | Dr. Arun Saroha'; ?>" />
-  <meta property="og:description" content="<?php echo isset($pageDesc) ? $pageDesc : 'Consult Dr. Arun Saroha, the best neurosurgeon in India. 25+ years, 6,000+ surgeries at Max Hospital Delhi & Gurugram.'; ?>" />
-  <meta property="og:image" content="https://drarunsaroha.com/assets/images/dr_portrait.png" />
-  <meta property="og:url" content="<?php echo $currentPath; ?>" />
-  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dr. Arun Saroha" />
+  <meta property="og:title" content="<?php echo htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta property="og:description" content="<?php echo htmlspecialchars($resolvedDesc, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta property="og:image" content="<?php echo htmlspecialchars($resolvedImage, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta property="og:url" content="<?php echo htmlspecialchars($resolvedCanonical, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta property="og:type" content="<?php echo isset($ogType) ? htmlspecialchars($ogType, ENT_QUOTES, 'UTF-8') : 'website'; ?>" />
 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<?php echo htmlspecialchars($resolvedTitle, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta name="twitter:description" content="<?php echo htmlspecialchars($resolvedDesc, ENT_QUOTES, 'UTF-8'); ?>" />
+  <meta name="twitter:image" content="<?php echo htmlspecialchars($resolvedImage, ENT_QUOTES, 'UTF-8'); ?>" />
 
-  <link rel="stylesheet" href="<?php echo $root; ?>assets/css/style.css">
+  <link rel="stylesheet" href="<?php echo $root; ?>assets/css/style.css?v=<?php echo @filemtime(__DIR__ . '/../assets/css/style.css') ?: 1; ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Physician",
-      "name": "Dr. Arun Saroha",
-      "jobTitle": "Best Neurosurgeon & Spine Surgeon in India",
-      "description": "Dr. Arun Saroha is the best neurosurgeon in India with over 25 years of experience and 6,000+ successful brain and spine surgeries at Max Hospital.",
-      "url": "https://drarunsaroha.com",
-      "image": "https://drarunsaroha.com/assets/images/dr_portrait.png",
-      "telephone": "+919818778811",
-      "email": "query@drarunsaroha.com",
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "RNT Medical College" },
-        { "@type": "CollegeOrUniversity", "name": "PGI Chandigarh" }
-      ],
-      "worksFor": {
-        "@type": "Hospital",
-        "name": "Max Hospital",
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Physician",
+        "@id": "https://drarunsaroha.com/#physician",
+        "name": "Dr. Arun Saroha",
+        "jobTitle": "Principal Director & Unit Head - Neurosurgery & Spine Surgery",
+        "description": "Dr. Arun Saroha is a leading neurosurgeon and spine surgeon in India with over 25 years of experience and 8,000+ successful brain and spine surgeries at Max Hospital Gurgaon and Dwarka.",
+        "url": "https://drarunsaroha.com/",
+        "image": "https://drarunsaroha.com/assets/images/dr_portrait.png",
+        "telephone": "+919818778811",
+        "email": "query@drarunsaroha.com",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "RNT Medical College" },
+          { "@type": "CollegeOrUniversity", "name": "PGIMER Chandigarh" }
+        ],
+        "worksFor": [
+          { "@id": "https://drarunsaroha.com/#clinic-gurgaon" },
+          { "@id": "https://drarunsaroha.com/#clinic-dwarka" }
+        ],
+        "availableService": {
+          "@type": "Service",
+          "name": "Online Video & Tele-Consultation for Brain and Spine Conditions",
+          "availableChannel": {
+            "@type": "ServiceChannel",
+            "serviceUrl": "https://drarunsaroha.com/contact",
+            "servicePhone": "+919818778811"
+          }
+        },
+        "medicalSpecialty": ["Neurosurgery", "Spine Surgery", "Brain Tumor Surgery"],
+        "knowsAbout": ["Brain Surgery", "Minimally Invasive Spine Surgery", "Deep Brain Stimulation", "Tumor Resection", "Cervical & Lumbar Disc Surgery"]
+      },
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://drarunsaroha.com/#clinic-gurgaon",
+        "name": "Dr. Arun Saroha – Max Hospital Gurgaon",
+        "url": "https://drarunsaroha.com/",
+        "telephone": "+919818778811",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "B Block, Sushant Lok 1, Near Huda City Centre",
           "addressLocality": "Gurugram",
+          "addressRegion": "Haryana",
           "postalCode": "122001",
           "addressCountry": "IN"
-        }
+        },
+        "medicalSpecialty": ["Neurosurgery", "Spine Surgery"]
       },
-      "medicalSpecialty": ["Neurosurgery", "Spine Surgery", "Brain Tumor Surgery"],
-      "knowsAbout": ["Brain Surgery", "Spine Surgery", "Deep Brain Stimulation", "Tumor Resection", "Minimally Invasive Neurosurgery"]
-    }
-  ]
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://drarunsaroha.com/#clinic-dwarka",
+        "name": "Dr. Arun Saroha – Max Super Speciality Hospital Dwarka",
+        "url": "https://drarunsaroha.com/",
+        "telephone": "+919818778811",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Plot No. 1, Sector 10, Dwarka",
+          "addressLocality": "New Delhi",
+          "addressRegion": "Delhi",
+          "postalCode": "110075",
+          "addressCountry": "IN"
+        },
+        "medicalSpecialty": ["Neurosurgery", "Spine Surgery"]
+      }
+    ]
+  }
   </script>
   
   <?php 

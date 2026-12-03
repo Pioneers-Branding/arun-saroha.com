@@ -20,7 +20,7 @@
             <p class="lead" style="font-size: 1.25rem; margin-bottom: 2rem;">As a neurosurgeon, the most common question I hear is: "Doctor, do I really need surgery for my back pain?" The answer, surprisingly, is often "No"—but with significant exceptions. Let's explore the clinical criteria for spinal intervention.</p>
 
             <h2 class="mt-4">The "Last Resort" Philosophy</h2>
-            <p>I always tell my patients that spine surgery should be considered a last resort. Approximately **85% to 90% of neck and back pain cases** can be managed successfully through conservative treatments: dedicated physical therapy, anti-inflammatory medications, and lifestyle modifications.</p>
+            <p>I always tell my patients that spine surgery should be considered a last resort. Approximately <strong>85% to 90% of neck and back pain cases</strong> can be managed successfully through conservative treatments: dedicated physical therapy, anti-inflammatory medications, and lifestyle modifications.</p>
 
             <h2 class="mt-4">When Surgery becomes Necessary</h2>
             <p>There are specific "Red Flags" that indicate surgery may be the best—and sometimes the only—option to prevent permanent damage:</p>
@@ -32,7 +32,7 @@
             </ul>
 
             <h2 class="mt-4">The Power of Minimally Invasive Options</h2>
-            <p>If surgery is needed, it doesn't always mean a large incision. Modern **Minimally Invasive Spine Surgery (MISS)** allows us to achieve the same goals through incisions as small as 15mm. This means less blood loss, less muscle damage, and a return home often within 24 hours.</p>
+            <p>If surgery is needed, it doesn't always mean a large incision. Modern <strong>Minimally Invasive Spine Surgery (MISS)</strong> allows us to achieve the same goals through incisions as small as 15mm. This means less blood loss, less muscle damage, and a return home often within 24 hours.</p>
 
             <h3 class="mt-5">Expert Consultation is Key</h3>
             <p>Scans are only part of the story. A good neurosurgeon treats the patient, not just the MRI. If your pain is interfering with your livelihood or ability to enjoy life, a professional evaluation is your next step.</p>

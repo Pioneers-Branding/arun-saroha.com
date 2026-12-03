@@ -105,32 +105,32 @@
       </div>
       <div class="association-grid mt-4">
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=AANS" alt="AANS">
+          <div class="assoc-badge" aria-hidden="true">AANS</div>
           <h4>AANS</h4>
           <p>American Association of Neurological Surgeons</p>
         </div>
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=NASS" alt="NASS">
+          <div class="assoc-badge" aria-hidden="true">NASS</div>
           <h4>NASS</h4>
           <p>North American Spine Society</p>
         </div>
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=NSI" alt="NSI">
+          <div class="assoc-badge" aria-hidden="true">NSI</div>
           <h4>NSI</h4>
           <p>Neurological Society of India</p>
         </div>
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=ASSI" alt="ASSI">
+          <div class="assoc-badge" aria-hidden="true">ASSI</div>
           <h4>ASSI</h4>
           <p>Association of Spine Surgeons of India</p>
         </div>
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=AOSpine" alt="AOSpine">
+          <div class="assoc-badge" aria-hidden="true">AO</div>
           <h4>AOSpine</h4>
           <p>Asia Pacific Member</p>
         </div>
         <div class="assoc-card">
-          <img src="https://via.placeholder.com/60?text=NSSI" alt="NSSI">
+          <div class="assoc-badge" aria-hidden="true">NSSI</div>
           <h4>NSSI</h4>
           <p>Neurological Spine Society of India</p>
         </div>

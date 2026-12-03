@@ -26,7 +26,7 @@
 
             <div class="myth-box mb-5 p-5 bg-light rounded-20" style="border-left: 5px solid var(--secondary);">
                 <h2 style="color: var(--secondary);">Myth 2: A brain tumour diagnosis is always cancerous.</h2>
-                <p><strong>The Fact:</strong> Not all brain tumours are cancerous or "malignant." Brain tumours are broadly classified into two main types: **benign (non-cancerous)** and **malignant (cancerous)**. Benign tumours grow slowly and are less likely to spread to other tissues. While even a benign tumour can cause serious issues depending on its size and location, modern medical advancements allow for many of these tumours to be treated effectively and often cured completely.</p>
+                <p><strong>The Fact:</strong> Not all brain tumours are cancerous or "malignant." Brain tumours are broadly classified into two main types: <strong>benign (non-cancerous)</strong> and <strong>malignant (cancerous)</strong>. Benign tumours grow slowly and are less likely to spread to other tissues. While even a benign tumour can cause serious issues depending on its size and location, modern medical advancements allow for many of these tumours to be treated effectively and often cured completely.</p>
             </div>
 
             <div class="myth-box mb-5 p-5 bg-light rounded-20" style="border-left: 5px solid var(--primary);">

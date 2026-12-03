@@ -2,6 +2,7 @@
   $pageTitle = "Dr. Arun Saroha – Best Neurosurgeon in India | Top Brain & Spine Surgeon at Max Hospital";
   $isHome = true;
   include 'includes/header.php'; 
+  include_once 'includes/whatsapp-helper.php';
 ?>
 
   <!-- Hero Section -->
@@ -13,6 +14,7 @@
         <p class="hero-subtext fade-in-up delay-1">Consult the <strong>best neurosurgeon in India</strong>. Experience state-of-the-art medical and surgical care for brain and spine conditions, backed by decades of trusted expertise.</p>
         <div class="hero-buttons fade-in-up delay-2">
           <a href="#contact" class="btn btn-primary btn-large">Get Appointment</a>
+          <a href="<?php echo htmlspecialchars(getWhatsAppConsultUrl('Online Consultation / MRI Report Review'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-large">WhatsApp MRI Review</a>
           <a href="#services" class="btn btn-white btn-large">Explore Procedures</a>
         </div>
       </div>
@@ -84,7 +86,7 @@
           </div>
           <h3>Back Pain Treatment</h3>
           <p>Back pain significantly impacts the lives of millions. Dr. Arun Saroha emerges as a prominent figure in combating this pervasive issue with advanced clinical protocols.</p>
-          <a href="herniated-disc/" class="service-link">View Department <span>&rarr;</span></a>
+          <a href="back-pain-treatment/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 2. Cervical Spine Surgery -->
@@ -94,7 +96,7 @@
           </div>
           <h3>Cervical Spine Surgery</h3>
           <p>Advanced procedures designed to address conditions affecting the neck portion of the spine, relieving pressure on the spinal cord or nerves.</p>
-          <a href="cervical-spondylosis/" class="service-link">View Department <span>&rarr;</span></a>
+          <a href="cervical-spine-surgery/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 3. Degenerative Disc -->
@@ -104,7 +106,7 @@
           </div>
           <h3>Degenerative Disc Care</h3>
           <p>Treating discs that wear down and cause pain. As the best neurosurgeon in Delhi, Dr. Saroha provides advanced non-surgical and surgical solutions.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="degenerative-disc/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 4. Brain Tumor Surgery -->
@@ -114,7 +116,7 @@
           </div>
           <h3>Brain Tumor Surgery</h3>
           <p>Expert removal of abnormal cell growths in the brain. Dr. Saroha is recognized as the best neurosurgeon in the world for complex oncology.</p>
-          <a href="brain-surgery/" class="service-link">View Department <span>&rarr;</span></a>
+          <a href="brain-tumor/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 5. Brain Aneurysm -->
@@ -124,7 +126,7 @@
           </div>
           <h3>Brain Aneurysm Treatment</h3>
           <p>Managing weak spots on brain blood vessels. Consult the best neurosurgeon in Delhi for advanced clipping and coiling techniques.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="brain-aneurysm/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 6. Headache Treatment -->
@@ -134,7 +136,7 @@
           </div>
           <h3>Headache & Migraine Relief</h3>
           <p>Stop routine discomfort from disrupting your life. Comprehensive neurological diagnostics and long-term relief protocols.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="headache/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 7. Minimally Invasive Spine Surgery -->
@@ -144,7 +146,7 @@
           </div>
           <h3>Minimally Invasive Spine Surgery</h3>
           <p>Using advanced techniques with smaller incisions, resulting in less tissue damage and significantly faster recovery times.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="herniated-disc/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 8. Disc Replacement Surgery -->
@@ -154,7 +156,7 @@
           </div>
           <h3>Disc Replacement Surgery</h3>
           <p>Artificial disc replacement preserves natural spinal motion. Utilizing the latest prosthetic technology for superior mobility outcomes.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="disc-replacement/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 9. Scoliosis -->
@@ -164,7 +166,7 @@
           </div>
           <h3>Scoliosis & Deformity Correction</h3>
           <p>Complex deformity correction using navigation-guided instrumentation and intraoperative neuromonitoring for maximum patient safety.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="scoliosis/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 10. Spinal Stenosis -->
@@ -174,7 +176,7 @@
           </div>
           <h3>Spinal Stenosis Surgery</h3>
           <p>Relieving nerve compression caused by narrowing of the spinal canal. Expert decompression techniques for pain-free walking.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="spinal-stenosis/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 11. Hydrocephalus -->
@@ -184,7 +186,7 @@
           </div>
           <h3>Hydrocephalus Treatment</h3>
           <p>Managing excess brain fluid through VP shunt placement and endoscopic ETV for both pediatric and adult patients.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="hydrocephalus/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
 
         <!-- 12. Endoscopic Spine Surgery -->
@@ -194,11 +196,15 @@
           </div>
           <h3>Endoscopic Spine Surgery</h3>
           <p>Ultra-minimally invasive surgery with incisions as small as 8mm, enabling rapid recovery and minimal hospital stay.</p>
-          <a href="#contact" class="service-link">Read More <span>&rarr;</span></a>
+          <a href="cervical-spondylosis/" class="service-link">View Department <span>&rarr;</span></a>
         </div>
       </div>
+
+      <?php include 'includes/department-directory.php'; ?>
     </div>
   </section>
+
+  <?php include 'includes/symptom-checker.php'; ?>
 
   <!-- Awards & Recognition -->
   <section id="awards" class="awards-section">
@@ -373,6 +379,8 @@
     </div>
   </section>
 
+  <?php include 'includes/home-blog-guides.php'; ?>
+
   <!-- Transformative Care CTA -->
   <section class="mega-cta">
     <div class="container text-center">
@@ -400,7 +408,7 @@
         </div>
         <div class="faq-item">
           <h3>Where is Dr. Arun Saroha based?</h3>
-          <p>Dr. Saroha practices at Max Hospital Gurugram and Max Super Speciality Hospital Saket, New Delhi. He also consults international patients online.</p>
+          <p>Dr. Saroha practices at Max Hospital Gurugram, Max Hospital Dwarka (New Delhi), and Max Super Speciality Hospital Saket. Online video appointments are also available for patients across India and worldwide.</p>
         </div>
         <div class="faq-item">
           <h3>How do I book an appointment?</h3>
@@ -425,6 +433,8 @@
       </div>
     </div>
   </section>
+
+  <?php include 'includes/hospital-visit-estimator.php'; ?>
 
   <!-- Contact / Booking Section -->
   <section id="contact" class="contact-section">
@@ -482,6 +492,11 @@
                 </select>
               </div>
             </div>
+            <?php
+              $leadSource = 'Homepage Contact Form';
+              $consultSelectId = 'home_consultation_mode';
+              include 'includes/lead-form-fields.php';
+            ?>
             <div class="form-group">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Briefly describe your condition or query"></textarea>

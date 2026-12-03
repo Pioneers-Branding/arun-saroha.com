@@ -29,7 +29,7 @@
           </div>
           <h3>Back Pain Treatment</h3>
           <p>Chronic back pain significantly impacts life quality. Dr. Saroha uses a diagnostic-first approach to identify the root cause, offering precision microdiscectomy and non-surgical therapies for rapid, long-term relief.</p>
-          <a href="herniated-disc/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
+          <a href="back-pain-treatment/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 2. Cervical Spine Surgery -->
@@ -39,7 +39,7 @@
           </div>
           <h3>Cervical Spine Surgery</h3>
           <p>Expert management of neck conditions and radiculopathy. Procedures focus on decompressing the spinal cord through Anterior Cervical Discectomy while maintaining maximum natural neck mobility.</p>
-          <a href="cervical-spondylosis/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
+          <a href="cervical-spine-surgery/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 3. Degenerative Disc -->
@@ -49,6 +49,7 @@
           </div>
           <h3>Degenerative Disc Care</h3>
           <p>Treating aging or damaged spinal discs with modern structural stabilization. We offer customized plans for chronic pain management, focusing on restoring your spine's natural integrity and strength.</p>
+          <a href="degenerative-disc/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 4. Brain Tumor Surgery -->
@@ -58,7 +59,7 @@
           </div>
           <h3>Brain Tumor Surgery</h3>
           <p>World-class removal of gliomas and acoustic neuromas. Dr. Saroha uses neuronavigation and robotic-assisted microsurgery to ensure maximum tumor resection with zero damage to healthy tissue.</p>
-          <a href="brain-surgery/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
+          <a href="brain-tumor/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 5. Brain Aneurysm -->
@@ -68,6 +69,7 @@
           </div>
           <h3>Brain Aneurysm Treatment</h3>
           <p>Specialized management of brain blood vessel weak spots. We utilize advanced endovascular coiling and microsurgical clipping techniques, achieving high success rates in stroke prevention.</p>
+          <a href="brain-aneurysm/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 6. Headache Treatment -->
@@ -77,6 +79,7 @@
           </div>
           <h3>Headache & Migraine</h3>
           <p>Stopping routine discomfort through clinical diagnostics. We offer specialized Botox protocols and neuro-modulation for chronic migraine sufferers who have not found relief elsewhere.</p>
+          <a href="headache/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 7. Minimally Invasive Spine Surgery -->
@@ -86,6 +89,7 @@
           </div>
           <h3>Minimally Invasive Spine</h3>
           <p>Revolutionary keyhole surgery using 8-15mm incisions. This modern approach reduces infection risk and post-operative pain, allowing many patients to return home the very next day.</p>
+          <a href="herniated-disc/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 8. Disc Replacement -->
@@ -95,6 +99,7 @@
           </div>
           <h3>Disc Replacement Surgery</h3>
           <p>A superior alternative to spinal fusion that preserves full natural bending and rotation. Utilizing the latest prosthetic disc technology for unmatched mobility in cervical and lumbar cases.</p>
+          <a href="disc-replacement/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 9. Scoliosis -->
@@ -104,6 +109,7 @@
           </div>
           <h3>Scoliosis & Deformity</h3>
           <p>Advanced 3D navigation-guided correction for complex spinal curvatures. We use continuous intraoperative neuromonitoring to ensure 100% nerve safety during structural instrumentation.</p>
+          <a href="scoliosis/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 10. Spinal Stenosis -->
@@ -113,6 +119,7 @@
           </div>
           <h3>Spinal Stenosis Surgery</h3>
           <p>Relieving pressure on spinal nerves through expert decompression laminectomy. This procedure provides immediate mobility gains for patients suffering from canal narrowing.</p>
+          <a href="spinal-stenosis/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 11. Hydrocephalus -->
@@ -122,6 +129,7 @@
           </div>
           <h3>Hydrocephalus Treatment</h3>
           <p>Managing brain fluid buildup in both pediatric and adult patients. We offer state-of-the-art VP shunt placements and ultra-modern Endoscopic Third Ventriculostomy (ETV) options.</p>
+          <a href="hydrocephalus/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
 
         <!-- 12. Endoscopic Spine Surgery -->
@@ -131,10 +139,16 @@
           </div>
           <h3>Endoscopic Spine Surgery</h3>
           <p>Ultra-minimally invasive surgery with incisions as small as 8mm. Performed without general anesthesia in many cases, enabling same-day discharge and near-instant recovery.</p>
+          <a href="cervical-spondylosis/" class="btn btn-secondary btn-sm mt-3">Explore Department</a>
         </div>
       </div>
+
+      <?php include 'includes/department-directory.php'; ?>
     </div>
   </section>
+
+  <?php include 'includes/symptom-checker.php'; ?>
+  <?php include 'includes/hospital-visit-estimator.php'; ?>
 
   <!-- CTA Section -->
   <section class="cta-section py-8 bg-blue text-white text-center">
@@ -180,6 +194,11 @@
                 <label for="phone">Phone Number</label>
                 <input type="tel" id="phone" name="phone" required placeholder="Enter your mobile number">
              </div>
+             <?php
+               $leadSource = 'Services Page Form';
+               $consultSelectId = 'services_consultation_mode';
+               include 'includes/lead-form-fields.php';
+             ?>
              <div class="form-group">
                 <label for="message">How can Dr. Saroha help you?</label>
                 <textarea id="message" name="message" rows="4" placeholder="Briefly describe your condition (e.g. Back pain, Brain tumor, etc.)"></textarea>
